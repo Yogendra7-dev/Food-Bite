@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Munch Ahead – Pre-order food anywhere</title>
+<meta name="claude:search" content="Food pre-order app for any city or highway. Sign in, browse restaurants with ratings, menus with food pictures, pre-book, pay and show a code or QR at the counter. Similar to Zomato or Swiggy dine-in with pre-order.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍜</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1fb;--card:#fff;--ink:#1d1545;--mute:#6b6590;--line:#e4e0f3;--acc:#ff6a2b;--accink:#fff;--mint:#12a594;--star:#f5a300;--red:#d6336c;--shadow:0 6px 24px rgba(40,20,120,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120d2b;--card:#1d1745;--ink:#f1eeff;--mute:#a49ec9;--line:#2f2868;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#120d2b;--card:#1d1745;--ink:#f1eeff;--mute:#a49ec9;--line:#2f2868;--shadow:0 6px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'DM Sans',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.sora{font-family:Sora,system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#app{max-width:560px;margin:auto;padding:0 16px 150px;min-height:100vh}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:14px;padding:14px 20px;font-weight:700;min-height:50px;width:100%;box-shadow:0 8px 18px rgba(255,106,43,.35)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.5}
+input,select{width:100%;font:inherit;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:50px}
+label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.pad{padding:16px}
+.mute{color:var(--mute);font-size:14px}
+/* auth */
+.auth{padding-top:40px}
+.logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--acc),#ffb02b);display:grid;place-items:center;font-size:38px;box-shadow:0 10px 24px rgba(255,106,43,.4)}
+.tabs2{display:flex;background:var(--line);border-radius:14px;padding:4px;margin:22px 0 4px}
+.tabs2 button{flex:1;border:0;background:none;border-radius:11px;padding:11px;font-weight:700;color:var(--mute)}
+.tabs2 button.on{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:8px}
+/* home */
+.top{padding:18px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h2{font-size:26px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;border:0}
+.search{display:flex;gap:8px;margin:6px 0 12px}
+.search select{flex:0 0 42%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-weight:600;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rc{margin-bottom:16px;cursor:pointer;display:block;width:100%;text-align:left;border:0;padding:0;background:var(--card)}
+.hero{height:150px;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;font-size:54px}
+.hero.big{height:200px;font-size:72px;border-radius:0 0 28px 28px}
+.hero span{filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.hero span:nth-child(2){font-size:1.35em;transform:translateY(-4px)}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:#1d1545;border-radius:999px;padding:4px 12px;font:700 13px DM Sans}
+.badge.r{left:auto;right:12px;background:var(--mint);color:#fff}
+.rn{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.rn h3{font-size:18px}
+.rate{background:var(--mint);color:#fff;border-radius:8px;padding:3px 9px;font-weight:700;font-size:14px;white-space:nowrap}
+/* menu */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:flex;justify-content:space-between;padding:12px 0;pointer-events:none}
+.nav button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);font-size:20px}
+.dish{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.dish:first-child{border-top:0}
+.dimg{flex:none;width:84px;height:84px;border-radius:18px;display:grid;place-items:center;font-size:44px;position:relative}
+.vd{position:absolute;top:6px;left:6px;width:14px;height:14px;border:2px solid;border-radius:3px;background:#fff;display:grid;place-items:center}
+.vd::after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.v{color:#1b9a49}.nv{color:#c62828}
+.dbody{flex:1;min-width:0}.dbody b{display:block}
+.step{display:flex;align-items:center;background:var(--ink);color:var(--bg);border-radius:12px;overflow:hidden}
+.step button{width:38px;height:40px;border:0;background:none;font-size:20px;color:inherit}
+.add{border:2px solid var(--acc);color:var(--acc);background:var(--card);border-radius:12px;padding:8px 20px;font-weight:800;min-height:42px}
+.dock{position:fixed;left:0;right:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));padding:0 16px;z-index:6}
+.dock button{max-width:528px;margin:auto;display:flex;justify-content:space-between;background:var(--ink);color:var(--bg);border:0;border-radius:18px;padding:16px 20px;width:100%;font-weight:700;box-shadow:var(--shadow)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:7}
+.tabbar div{max-width:560px;margin:auto;display:flex}
+.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;color:var(--mute);font-size:12px;font-weight:700;min-height:56px}
+.tabbar button .ic{font-size:22px}.tabbar button.on{color:var(--acc)}
+.line{display:flex;justify-content:space-between;padding:5px 0}
+.total{border-top:2px dashed var(--line);margin-top:8px;padding-top:12px;font:800 20px Sora}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.big{font:800 54px/1 Sora;letter-spacing:.14em;background:linear-gradient(135deg,var(--ink),#4a32b5);color:#fff;border-radius:18px;padding:18px 0;margin:12px 0}
+.qr{width:180px;height:180px;background:#fff;padding:10px;border-radius:16px;box-shadow:var(--shadow)}
+.prog{display:flex;gap:6px;margin:16px 0}.prog div{flex:1;text-align:center;font-size:12px;font-weight:700;padding-top:8px;border-top:5px solid var(--line);color:var(--mute)}
+.prog div.on{border-color:var(--mint);color:var(--ink)}
+.stars button{border:0;background:none;font-size:32px;padding:2px;color:var(--line)}.stars button.on{color:var(--star)}
+.live{background:var(--ink);color:var(--bg);border-radius:16px;padding:14px;text-align:left;margin:14px 0 10px}.bar2{height:8px;border-radius:8px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:10px}.bar2 i{display:block;height:100%;background:var(--acc);transition:width .6s}.toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;z-index:20;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .3s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:0}}}
+</style></head><body>
+<div id="app"></div><div id="dock" class="dock" hidden></div><nav id="tabs" class="tabbar" hidden></nav>
+<script>
+// ---- Sample data (fictional). Real photos/ratings need a licensed API, see notes in reply.
+function M(s){return s.split(';').map(function(x){var p=x.split('|');return{e:p[0],n:p[1],p:+p[2],v:p[3]==='v',h:+p[4]||30}})}
+var R=[
+{id:1,c:'Hyderabad',a:'Banjara Hills',n:'Nizam Biryani House',cu:'Biryani, Mughlai',r:4.6,rc:2140,ph:'+91 90000 10001',km:2.1,hw:0,h:20,he:'🍛🍗🥘',m:M('🍛|Chicken Dum Biryani|260;🥘|Veg Biryani|190|v;🍗|Chicken 65|220;🍮|Double ka Meetha|90|v;🥤|Rose Falooda|120|v')},
+{id:2,c:'Hyderabad',a:'Gachibowli',n:'Dosa Republic',cu:'South Indian',r:4.4,rc:1320,ph:'+91 90000 10002',km:4.8,hw:0,h:140,he:'🥞🍛☕',m:M('🥞|Ghee Podi Dosa|110|v;🍚|Idli Vada Combo|90|v;🥘|Mini Tiffin|140|v;☕|Filter Coffee|40|v')},
+{id:3,c:'Hyderabad',a:'ORR Exit 15 · Highway',n:'Outer Ring Dhaba',cu:'Dhaba, North Indian',r:4.2,rc:690,ph:'+91 90000 10003',km:18,hw:1,h:35,he:'🍗🫓🍲',m:M('🫓|Butter Naan + Dal Tadka|170|v;🍗|Butter Chicken|290;🧀|Paneer Tikka|210|v;🥛|Sweet Lassi|60|v')},
+{id:4,c:'Bengaluru',a:'Indiranagar',n:'Toast & Tandoor',cu:'Cafe, Grill',r:4.5,rc:1780,ph:'+91 90000 20001',km:1.4,hw:0,h:270,he:'🥪🍔🥗',m:M('🍔|Smash Burger|240;🥗|Greek Salad|180|v;🥪|Grilled Veg Sandwich|150|v;🍟|Peri Peri Fries|130|v;🍰|Brownie Sundae|170|v')},
+{id:5,c:'Bengaluru',a:'Hosur Road · Highway',n:'Krishnagiri Express Diner',cu:'Meals, Biryani',r:4.3,rc:960,ph:'+91 90000 20002',km:35,hw:1,h:160,he:'🍛🍤🥘',m:M('🍱|Mini Meals|120|v;🍛|Mutton Biryani|280;🍤|Fish Fry|230;🫓|Parotta Salna|95|v')},
+{id:6,c:'Anantapur',a:'NH44 · Dharmavaram',n:'Dharmavaram Dhaba Point',cu:'Andhra Meals',r:4.4,rc:812,ph:'+91 90000 30001',km:12,hw:1,h:10,he:'🍱🌶️🍗',m:M('🍱|Andhra Veg Meals|140|v;🍛|Chicken Biryani|190;🥘|Gongura Mutton|280;🥛|Masala Buttermilk|30|v')},
+{id:7,c:'Anantapur',a:'Clock Tower',n:'Rayalaseema Ruchulu',cu:'Andhra, Tiffin',r:4.1,rc:455,ph:'+91 90000 30002',km:3,hw:0,h:350,he:'🥘🍚🌶️',m:M('🍚|Ragi Sangati + Chicken Curry|180;🥞|Pesarattu Upma|80|v;🍛|Pulihora|70|v;☕|Filter Coffee|25|v')},
+{id:8,c:'Vijayawada',a:'MG Road',n:'Godavari Bhojanam',cu:'Godavari Meals, Seafood',r:4.6,rc:1203,ph:'+91 90000 40001',km:2.6,hw:0,h:185,he:'🍤🍱🐟',m:M('🍱|Godavari Veg Thali|180|v;🐟|Fish Curry Meals|230;🍤|Prawn Fry|260;🍮|Bobbatlu|80|v')},
+{id:9,c:'Chennai',a:'T Nagar',n:'Madras Mess',cu:'Tamil Meals, Tiffin',r:4.5,rc:1560,ph:'+91 90000 50001',km:1.9,hw:0,h:50,he:'🥞🍛🍚',m:M('🥞|Ghee Roast Dosa|95|v;🍛|Chicken Chettinad|230;🍚|Curd Rice|70|v;☕|Filter Coffee|25|v')}
+];
+var CITIES=['Hyderabad','Bengaluru','Anantapur','Vijayawada','Chennai'];
+var S={v:'auth',tab:'home',mode:'login',city:'Hyderabad',q:'',cat:'All',rest:null,cart:{},eta:20,pay:'UPI',order:null,user:null,err:'',ur:{},split:1};
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined){var x=localStorage.getItem(k);return x?JSON.parse(x):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function rm(k){try{localStorage.removeItem(k)}catch(e){}}
+function bg(h){return'linear-gradient(135deg,hsl('+h+',90%,62%),hsl('+((h+40)%360)+',85%,50%))'}
+function stars(r){return'★ '+r.toFixed(1)}
+function prep(m){return 8+(m.p%7)*2}
+function maxPrep(){var x=0;S.rest.m.forEach(function(m,i){if(S.cart[i])x=Math.max(x,prep(m))});return x}
+// Arrival Sync: 1 simulated minute = 3 seconds in this demo
+function liveHtml(o){var p=o.prep||12,tot=o.eta+(o.delay||0),away=Math.max(0,tot-Math.floor((Date.now()-o.t0)/3000)),t,pc;
+ if(o.arrived){t='🍽️ You are here. The counter is serving your food now.';pc=100}
+ else if(away<=0){t='📍 You should be arriving. Tap I have arrived at the counter.';pc=100}
+ else if(away>p){t='⏳ You are about '+away+' min away. The kitchen starts cooking in '+(away-p)+' min, so nothing sits waiting.';pc=Math.round((1-(away-p)/tot)*50)}
+ else{t='🔥 The kitchen is cooking. You are '+away+' min away and your food will be hot on arrival.';pc=50+Math.round((1-away/p)*50)}
+ return'<b>Arrival Sync</b><div style="margin-top:4px">'+t+'</div><div class="bar2"><i style="width:'+pc+'%"></i></div>'}
+setInterval(function(){var l=$('live');if(l&&S.order)l.innerHTML=liveHtml(S.order)},1500);
+function cnt(){var c=0;for(var k in S.cart)c+=S.cart[k];return c}
+function sub(){var t=0;S.rest.m.forEach(function(m,i){t+=(S.cart[i]||0)*m.p});return t}
+function rate(r){var u=S.ur[r.id];return u?((r.r*r.rc+u)/(r.rc+1)):r.r}
+function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+function hash(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
+function go(v,t){S.v=v;if(t)S.tab=t;S.err='';render();window.scrollTo(0,0)}
+function render(){
+ var a=$('app'),dk=$('dock'),tb=$('tabs');dk.hidden=true;tb.hidden=S.v==='auth';
+ if(S.v==='auth')auth(a);else{
+  if(S.v==='home')home(a);else if(S.v==='menu')menu(a,dk);else if(S.v==='pay')pay(a);else if(S.v==='done')done(a);else if(S.v==='orders')orders(a);else prof(a);
+  var T=[['home','🏠','Explore'],['orders','🧾','Orders'],['prof','👤','Profile']];
+  tb.innerHTML='<div>'+T.map(function(t){return'<button data-t="'+t[0]+'" class="'+(S.tab===t[0]?'on':'')+'"><span class="ic">'+t[1]+'</span>'+t[2]+'</button>'}).join('')+'</div>';
+  tb.querySelectorAll('button').forEach(function(b){b.onclick=function(){go(b.dataset.t,b.dataset.t)}});
+ }
+}
+function auth(a){
+ var su=S.mode==='signup';
+ a.innerHTML='<div class="auth pop"><div class="logo">🍜</div><h1 style="font-size:34px;margin-top:18px">Munch Ahead</h1><p class="mute" style="font-size:16px">Order before you arrive. Walk in, show your code, eat. In your city or on the highway.</p>'+
+ '<div class="tabs2" role="tablist"><button class="'+(su?'':'on')+'" id="tl">Log in</button><button class="'+(su?'on':'')+'" id="ts">Sign up</button></div>'+
+ (su?'<label for="nm">Full name</label><input id="nm" autocomplete="name" placeholder="Your name">':'')+
+ '<label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@example.com">'+
+ '<label for="pw">Password</label><input id="pw" type="password" autocomplete="'+(su?'new-password':'current-password')+'" placeholder="At least 6 characters">'+
+ '<div class="err" id="er" role="alert">'+esc(S.err)+'</div><button class="btn" id="go">'+(su?'Create account':'Log in')+'</button>'+
+ '<p class="mute" style="margin-top:14px">Demo sign-in: accounts are stored only in this browser. A live app needs a secure server.</p></div>';
+ $('tl').onclick=function(){S.mode='login';S.err='';render()};$('ts').onclick=function(){S.mode='signup';S.err='';render()};
+ $('go').onclick=function(){
+  var em=$('em').value.trim().toLowerCase(),pw=$('pw').value,nm=su?$('nm').value.trim():'';
+  var e=!/^\S+@\S+\.\S+$/.test(em)?'Enter a valid email address.':pw.length<6?'Password must be at least 6 characters.':(su&&!nm)?'Enter your name.':'';
+  if(e){S.err=e;$('er').textContent=e;return}
+  var acc=ls('mn_acc')||{};
+  if(su){if(acc[em]){S.err='This email already has an account. Log in instead.';$('er').textContent=S.err;return}
+   acc[em]={name:nm,pw:hash(pw)};ls('mn_acc',acc)}
+  else if(!acc[em]||acc[em].pw!==hash(pw)){S.err='Email or password is incorrect. New here? Choose Sign up.';$('er').textContent=S.err;return}
+  S.user={email:em,name:acc[em].name};ls('mn_ses',S.user);S.orders=ls('mn_ord_'+em)||[];S.ur=ls('mn_ur_'+em)||{};toast('Welcome, '+S.user.name.split(' ')[0]+'!');go('home','home')};
+}
+function home(a){
+ var q=S.q.toLowerCase(),L=R.filter(function(r){return r.c===S.city&&(!q||(r.n+r.cu+r.a).toLowerCase().indexOf(q)>-1)&&(S.cat==='All'||(S.cat==='Pure veg'?r.m.every(function(m){return m.v}):S.cat==='Highway'?r.hw:S.cat==='Top rated'?rate(r)>=4.5:r.m.some(function(m){return!m.v})))});
+ var h='<div class="top"><div><div class="mute">Hi '+esc(S.user.name.split(' ')[0])+', where are you eating?</div><h2>Restaurants in '+esc(S.city)+'</h2></div><button class="avatar" id="av" aria-label="Profile">'+esc(S.user.name[0].toUpperCase())+'</button></div>'+
+ '<div class="search"><select id="ct" aria-label="City">'+CITIES.map(function(c){return'<option'+(c===S.city?' selected':'')+'>'+c+'</option>'}).join('')+'</select><input id="q" type="search" placeholder="Search dish, cuisine, area" value="'+esc(S.q)+'" aria-label="Search"></div>'+
+ '<div class="chips">'+['All','Highway','Top rated','Pure veg','Non-veg'].map(function(c){return'<button class="chip" data-c="'+c+'" aria-pressed="'+(S.cat===c)+'">'+(c==='Highway'?'🛣️ ':'')+c+'</button>'}).join('')+'</div>';
+ L.forEach(function(r){h+='<button class="card rc" data-r="'+r.id+'"><div class="hero" style="background:'+bg(r.h)+'">'+r.he.match(/./gu).slice(0,3).map(function(e){return'<span>'+e+'</span>'}).join('')+'<span class="badge">'+r.km+' km away</span>'+(r.hw?'<span class="badge r">On route · +'+(2+r.id%4)+' min detour</span>':'')+'</div>'+
+  '<div class="pad"><div class="rn"><h3>'+esc(r.n)+'</h3><span class="rate">'+stars(rate(r))+'</span></div><div class="mute">'+esc(r.cu)+' · '+esc(r.a)+'</div><div class="mute">'+(r.rc+(S.ur[r.id]?1:0)).toLocaleString('en-IN')+' ratings · from ₹'+Math.min.apply(null,r.m.map(function(m){return m.p}))+'</div></div></button>'});
+ if(!L.length)h+='<div class="card pad" style="text-align:center"><div style="font-size:48px">🔍</div><b>No restaurants found</b><p class="mute">Try another city or clear the filter.</p><button class="btn ghost" id="cl">Clear filters</button></div>';
+ a.innerHTML=h;
+ $('ct').onchange=function(e){S.city=e.target.value;render()};
+ $('q').oninput=function(e){S.q=e.target.value;var p=e.target.selectionStart;render();var n=$('q');n.focus();n.setSelectionRange(p,p)};
+ $('av').onclick=function(){go('prof','prof')};
+ var c=$('cl');if(c)c.onclick=function(){S.q='';S.cat='All';render()};
+ a.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){S.cat=b.dataset.c;render()}});
+ a.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){var r=R.filter(function(x){return x.id==+b.dataset.r})[0];if(!S.rest||S.rest.id!==r.id)S.cart={};S.rest=r;go('menu','home')}});
+}
+function menu(a,dk){
+ var r=S.rest,h='<div class="nav"><button id="bk" aria-label="Back">‹</button><button id="ca" aria-label="Call restaurant">📞</button></div><div class="hero big" style="background:'+bg(r.h)+';margin:-62px -16px 0">'+r.he.match(/./gu).slice(0,3).map(function(e){return'<span>'+e+'</span>'}).join('')+'</div>'+
+ '<div class="card pad" style="margin-top:-24px;position:relative"><div class="rn"><h2 style="font-size:22px">'+esc(r.n)+'</h2><span class="rate">'+stars(rate(r))+'</span></div><div class="mute">'+esc(r.cu)+' · '+esc(r.a)+' · '+r.km+' km</div><div class="mute">'+(r.rc+(S.ur[r.id]?1:0)).toLocaleString('en-IN')+' ratings · <a href="tel:'+r.ph.replace(/\s/g,'')+'" style="color:var(--acc);font-weight:700">'+r.ph+'</a></div></div>'+
+ '<h3 style="margin:22px 0 4px;font-size:18px">Menu</h3><div class="card pad" style="padding-top:2px;padding-bottom:2px">';
+ r.m.forEach(function(m,i){var q=S.cart[i]||0;
+  h+='<div class="dish"><div class="dimg" style="background:'+bg((r.h+i*37)%360)+'"><span class="vd '+(m.v?'v':'nv')+'" title="'+(m.v?'Veg':'Non-veg')+'"></span>'+m.e+'</div><div class="dbody"><b>'+esc(m.n)+'</b><span class="mute">₹'+m.p+' · ⏱ '+prep(m)+' min</span></div>'+
+  (q?'<div class="step"><button data-d="-1" data-i="'+i+'" aria-label="Remove one">−</button><b>'+q+'</b><button data-d="1" data-i="'+i+'" aria-label="Add one">+</button></div>':'<button class="add" data-d="1" data-i="'+i+'">Add</button>')+'</div>'});
+ a.innerHTML=h+'</div>';
+ $('bk').onclick=function(){go('home','home')};$('ca').onclick=function(){location.href='tel:'+r.ph.replace(/\s/g,'')};
+ a.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,y=window.scrollY;S.cart[i]=Math.max(0,(S.cart[i]||0)+ +b.dataset.d);if(!S.cart[i])delete S.cart[i];render();window.scrollTo(0,y)}});
+ if(cnt()){dk.hidden=false;dk.innerHTML='<button id="dg"><span>'+cnt()+' item'+(cnt()>1?'s':'')+' · ₹'+sub()+'</span><span>Review order ›</span></button>';$('dg').onclick=function(){go('pay','home')}}
+}
+function pay(a){
+ var r=S.rest,gst=Math.round(sub()*.05),tot=sub()+gst+10,mp=maxPrep(),h='<div class="top"><button class="avatar" id="bk" aria-label="Back">‹</button><h2 style="flex:1">Review &amp; pay</h2></div><div class="card pad"><b>'+esc(r.n)+'</b>';
+ r.m.forEach(function(m,i){if(S.cart[i])h+='<div class="line"><span>'+S.cart[i]+' × '+esc(m.n)+'</span><span>₹'+S.cart[i]*m.p+'</span></div>'});
+ h+='<div class="line mute"><span>GST 5%</span><span>₹'+gst+'</span></div><div class="line mute"><span>Booking fee</span><span>₹10</span></div><div class="line total"><span>Total</span><span>₹'+tot+'</span></div></div>'+
+ '<div class="card pad" style="margin-top:14px"><label for="eta" style="margin-top:0">When will you arrive?</label><select id="eta">'+[10,20,30,45,60,90].map(function(m){return'<option value="'+m+'"'+(m===S.eta?' selected':'')+'>In '+m+' minutes</option>'}).join('')+'</select><p class="mute" style="margin:8px 0 14px">'+(S.eta<mp?'⚠️ Your food needs about '+mp+' min to cook but you arrive in '+S.eta+'. Choose a later time, or expect to wait '+(mp-S.eta)+' min at the counter.':'✅ Arrival Sync: the kitchen starts cooking about '+mp+' min before you arrive, so your food is hot when you walk in.')+'</p><b>Pay with</b><div class="pay" style="margin-top:8px">'+['UPI','Card','Net banking'].map(function(p){return'<button class="chip" data-p="'+p+'" aria-pressed="'+(S.pay===p)+'">'+p+'</button>'}).join('')+'</div></div>'+
+ '<div class="card pad" style="margin-top:14px"><div class="rn"><div><b>Travelling together?</b><div class="mute">Split the bill equally</div></div><div class="step"><button data-sp="-1" aria-label="Fewer people">−</button><b>'+S.split+'</b><button data-sp="1" aria-label="More people">+</button></div></div>'+(S.split>1?'<p style="margin:10px 0 0;font-weight:700">Each person pays ₹'+Math.ceil(tot/S.split)+'</p>':'')+'</div>'+'<button class="btn" id="pb" style="margin-top:16px">Pay ₹'+tot+'</button><p class="mute" style="text-align:center">Simulated payment. No money is charged.</p>';
+ a.innerHTML=h;$('bk').onclick=function(){go('menu','home')};
+ $('eta').onchange=function(e){S.eta=+e.target.value;render()};
+ a.querySelectorAll('[data-sp]').forEach(function(b){b.onclick=function(){S.split=Math.min(8,Math.max(1,S.split+ +b.dataset.sp));render()}});
+ a.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){S.pay=b.dataset.p;render()}});
+ $('pb').onclick=function(){var code=String(1000+Math.floor(Math.random()*9000));
+  S.order={code:code,tot:tot,eta:S.eta,pay:S.pay,rid:r.id,rn:r.n,items:cnt(),split:S.split,prep:mp,t0:Date.now(),d:new Date().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}),stage:0};
+  S.orders=[S.order].concat(S.orders||[]);ls('mn_ord_'+S.user.email,S.orders);S.cart={};go('done','orders');
+  [2500,6000].forEach(function(t,i){setTimeout(function(){if(S.order&&S.order.code===code){S.order.stage=i+1;if(S.v==='done')render()}},t)})}
+}
+function qr(code){var n=21,s=0;for(var i=0;i<code.length;i++)s=s*31+code.charCodeAt(i);
+ function rnd(){s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff}var c='';
+ function fv(x,y){var ox=x>=n-7?x-(n-7):x,oy=y>=n-7?y-(n-7):y,d=Math.max(Math.abs(ox-3),Math.abs(oy-3));return d===3||d<=1}
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++){var f=(x<7&&y<7)||(x>=n-7&&y<7)||(x<7&&y>=n-7);if(f?fv(x,y):rnd()>.52)c+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
+ return'<svg class="qr" viewBox="0 0 '+n+' '+n+'" role="img" aria-label="QR code for order '+code+'" shape-rendering="crispEdges" fill="#111">'+c+'</svg>'}
+function done(a){var o=S.order,r=R.filter(function(x){return x.id===o.rid})[0],my=S.ur[o.rid]||0;
+ a.innerHTML='<div class="card pad pop" style="text-align:center;margin-top:20px"><div style="font-size:44px">✅</div><h2 style="font-size:22px">Booked at '+esc(o.rn)+'</h2><p class="mute">Show this code at the counter</p><div class="big" aria-label="Order code">'+o.code+'</div>'+qr(o.code)+
+ '<p style="margin:12px 0 0"><b>'+esc(S.user.name)+'</b> · '+o.items+' item'+(o.items>1?'s':'')+' · ₹'+o.tot+' paid</p><p class="mute" style="margin:0">Arriving in about '+o.eta+' min</p>'+
+ '<div class="live" id="live">'+liveHtml(o)+'</div><div style="display:flex;gap:8px;margin-bottom:6px"><button class="btn ghost" id="late" style="min-height:46px;padding:8px">Running late +10 min</button><button class="btn" id="arr" style="min-height:46px;padding:8px">I have arrived</button></div><div class="prog" role="status">'+['Received','Cooking','Ready'].map(function(s,i){return'<div class="'+(i<=o.stage?'on':'')+'">'+s+'</div>'}).join('')+'</div>'+
+ '<b>Rate your experience</b><div class="stars">'+[1,2,3,4,5].map(function(i){return'<button data-s="'+i+'" class="'+(i<=my?'on':'')+'" aria-label="'+i+' star">★</button>'}).join('')+'</div></div>'+
+ '<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:14px" href="tel:'+r.ph.replace(/\s/g,'')+'">Call restaurant</a><button class="btn ghost" id="nx" style="margin-top:10px">Back to restaurants</button>';
+ a.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){S.ur[o.rid]=+b.dataset.s;ls('mn_ur_'+S.user.email,S.ur);toast('Thanks for rating!');render()}});
+ $('late').onclick=function(){o.delay=(o.delay||0)+10;ls('mn_ord_'+S.user.email,S.orders);toast('Kitchen will hold your food 10 more minutes');$('live').innerHTML=liveHtml(o)};
+ $('arr').onclick=function(){o.arrived=true;ls('mn_ord_'+S.user.email,S.orders);toast('Counter notified. Serving now!');$('live').innerHTML=liveHtml(o)};
+ $('nx').onclick=function(){go('home','home')}}
+function orders(a){var O=S.orders||[];
+ var h='<div class="top"><h2>Your orders</h2></div>';
+ O.forEach(function(o,i){h+='<div class="card pad" style="margin-bottom:12px"><div class="rn"><b>'+esc(o.rn)+'</b><b class="sora">₹'+o.tot+'</b></div><div class="mute">'+esc(o.d)+' · '+o.items+' item'+(o.items>1?'s':'')+' · Code '+o.code+'</div><button class="btn ghost" data-o="'+i+'" style="margin-top:10px;min-height:44px;padding:8px">Show code &amp; QR</button></div>'});
+ if(!O.length)h+='<div class="card pad" style="text-align:center"><div style="font-size:48px">🍽️</div><b>No orders yet</b><p class="mute">Pick a restaurant and pre-order your first meal.</p><button class="btn" id="ex">Find restaurants</button></div>';
+ a.innerHTML=h;var e=$('ex');if(e)e.onclick=function(){go('home','home')};
+ a.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){S.order=O[+b.dataset.o];S.order.stage=2;go('done','orders')}})}
+function prof(a){
+ a.innerHTML='<div class="top"><h2>Profile</h2></div><div class="card pad" style="text-align:center"><div class="avatar" style="width:72px;height:72px;font-size:30px;margin:auto">'+esc(S.user.name[0].toUpperCase())+'</div><h3 style="margin-top:10px">'+esc(S.user.name)+'</h3><div class="mute">'+esc(S.user.email)+'</div></div>'+
+ '<div class="card pad" style="margin-top:14px"><div class="line"><span>Orders placed</span><b>'+(S.orders||[]).length+'</b></div><div class="line"><span>Restaurants rated</span><b>'+Object.keys(S.ur).length+'</b></div></div>'+
+ '<button class="btn ghost" id="lo" style="margin-top:16px">Log out</button>';
+ $('lo').onclick=function(){rm('mn_ses');S.user=null;S.cart={};S.rest=null;S.order=null;S.mode='login';toast('You are logged out');go('auth')}}
+var ses=ls('mn_ses');if(ses){S.user=ses;S.orders=ls('mn_ord_'+ses.email)||[];S.ur=ls('mn_ur_'+ses.email)||{};S.v='home'}
+render();
+</script></body></html>
